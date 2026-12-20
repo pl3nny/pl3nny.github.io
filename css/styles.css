@@ -115,6 +115,12 @@ a:hover {
 }
 
 /* Headings */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word; /* a long word wraps instead of widening the page on phones */
+}
+
 h1 {
   font-family: var(--font-heading);
   font-size: 3rem;
@@ -125,7 +131,7 @@ h1 {
 
 h2 {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 7.5vw, 2rem); /* shrinks on small phones */
   font-weight: 600;
   line-height: 1.3;
   margin: 0 0 var(--space-md);
@@ -334,7 +340,7 @@ pre {
 }
 
 .hero-title {
-  font-size: 3.5rem;
+  font-size: clamp(1.75rem, 9vw, 3.5rem); /* scales on phones so "Astrophotography" fits; breakpoints below enlarge it */
   font-weight: 700;
   margin-bottom: var(--space-md);
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
@@ -355,7 +361,7 @@ pre {
    ========================================================================== */
 .footer {
   background-color: var(--color-bg-alt);
-  padding: var(--space-2xl) var(--space-lg);
+  padding: var(--space-2xl) 0; /* side gutter comes from .container */
   text-align: center;
   color: var(--color-text-muted);
   border-top: 1px solid var(--color-border);
@@ -868,7 +874,7 @@ hr {
    Astrophotography Gallery
    ========================================================================== */
 .gallery-section {
-  padding: var(--space-4xl) var(--space-lg);
+  padding: var(--space-4xl) 0; /* side gutter comes from .container */
   background-color: var(--color-bg-alt);
 }
 
@@ -1058,7 +1064,7 @@ hr {
    Page Header (for sub-pages with fixed navbar)
    ========================================================================== */
 .page-header {
-  padding: 80px var(--space-lg) var(--space-3xl);
+  padding: 80px 0 var(--space-3xl); /* side gutter comes from .container */
   text-align: center;
   background-color: var(--color-bg);
 }
